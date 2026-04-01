@@ -216,12 +216,13 @@ function convertir() {
     return;
   }
 
-  const usd = mxn / rate;
-  output.value = usd.toFixed(2);
+  const usdExact = mxn / rate;
+  const usd = Math.ceil(usdExact);
+  output.value = usd;
 
   document.getElementById('detRate').textContent = '$' + rate.toFixed(4) + ' MXN';
   document.getElementById('detMXN').textContent = '$' + mxn.toLocaleString('es-MX', {minimumFractionDigits:2, maximumFractionDigits:2}) + ' MXN';
-  document.getElementById('detUSD').textContent = '$' + usd.toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2}) + ' USD';
+  document.getElementById('detUSD').textContent = '$' + usd.toLocaleString('en-US') + ' USD';
   details.style.display = 'block';
 }
 
