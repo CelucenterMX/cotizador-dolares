@@ -205,24 +205,17 @@ body {
 </div>
 
 <script>
-let rate = null;
+// Tipo de cambio FIJO de CeluCenter — siempre $17 MXN por USD
+const FIXED_RATE = 17;
+let rate = FIXED_RATE;
 
-async function fetchRate() {
-  try {
-    const res = await fetch('https://open.er-api.com/v6/latest/USD');
-    const data = await res.json();
-    if (data.result === 'success' && data.rates && data.rates.MXN) {
-      rate = data.rates.MXN;
-      document.getElementById('rateBadge').innerHTML =
-        '1 USD = <span>$' + rate.toFixed(4) + ' MXN</span>';
-      document.getElementById('updated').textContent =
-        'Actualizado: ' + new Date().toLocaleString('es-MX');
-      convertir();
-    }
-  } catch (e) {
-    document.getElementById('rateBadge').innerHTML =
-      '<span style="color:#dc2626">Error al obtener tipo de cambio</span>';
-  }
+function fetchRate() {
+  rate = FIXED_RATE;
+  document.getElementById('rateBadge').innerHTML =
+    '1 USD = <span>$' + rate.toFixed(2) + ' MXN</span> (tipo CeluCenter)';
+  document.getElementById('updated').textContent =
+    'Tipo de cambio fijo CeluCenter';
+  convertir();
 }
 
 function convertir() {
@@ -240,7 +233,7 @@ function convertir() {
   const usd = Math.ceil(usdExact);
   output.value = usd;
 
-  document.getElementById('detRate').textContent = '$' + rate.toFixed(4) + ' MXN';
+  document.getElementById('detRate').textContent = '$' + rate.toFixed(2) + ' MXN';
   document.getElementById('detMXN').textContent = '$' + mxn.toLocaleString('es-MX', {minimumFractionDigits:2, maximumFractionDigits:2}) + ' MXN';
   document.getElementById('detUSD').textContent = '$' + usd.toLocaleString('en-US') + ' USD';
   details.style.display = 'block';
@@ -281,7 +274,6 @@ function calcularCambio() {
 document.getElementById('inputMXN').addEventListener('input', convertir);
 document.getElementById('inputDolaresRecibidos').addEventListener('input', calcularCambio);
 fetchRate();
-setInterval(fetchRate, 30 * 60 * 1000);
 </script>
 
 </body>
